@@ -1,0 +1,24 @@
+{#
+/**
+ * @file
+ * Template for the quick node status toggle switch.
+ *
+ * Available variables:
+ * - node_id: The node ID.
+ * - status: The current published status (TRUE/FALSE).
+ * - csrf_token: CSRF token for security.
+ */
+#}
+<div class="quick-status-toggle" data-node-id="{{ node_id }}" data-csrf-token="{{ csrf_token }}">
+  <label class="toggle-switch" for="toggle-{{ node_id }}">
+    <input type="checkbox" 
+           id="toggle-{{ node_id }}"
+           class="toggle-checkbox" 
+           {{ status ? 'checked' : '' }}
+           data-node-id="{{ node_id }}">
+    <span class="toggle-slider"></span>
+  </label>
+  <span class="toggle-label {{ status ? 'published' : 'unpublished' }}">
+    {{ status ? 'Published'|t : 'Unpublished'|t }}
+  </span>
+</div>

@@ -1,0 +1,61 @@
+<?php
+
+/**
+ * @file
+ * Quick Node Status Toggler module.
+ *
+ * Adds a toggle switch in the content listing to quickly
+ * publish/unpublish nodes without opening them.
+ */
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_views_data_alter().
+ */
+function quick_node_status_toggler_views_data_alter(array &$data) {
+  $data['node_field_data']['quick_status_toggle'] = [
+    'title' => t('Quick Status Toggle'),
+    'help' => t('Displays a toggle switch to quickly publish/unpublish the node.'),
+    'field' => [
+      'id' => 'quick_node_status_toggle_field',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_theme().
+ */
+function quick_node_status_toggler_theme($existing, $type, $theme, $path) {
+  return [
+    'quick_node_status_toggle' => [
+      'variables' => [
+        'node_id' => NULL,
+        'status' => NULL,
+        'csrf_token' => NULL,
+      ],
+    ],
+  ];
+}
+
+/**
+ * Prepares variables for quick node status toggle templates.
+ *
+ * Default template: quick-node-status-toggle.html.twig.
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - node_id: The node ID.
+ *   - status: The current published status.
+ *   - csrf_token: CSRF token for security.
+ */
+function template_preprocess_quick_node_status_toggle(&$variables) {
+  // Ensure variables are set.
+  $variables['node_id'] = $variables['node_id'] ?? 0;
+  $variables['status'] = $variables['status'] ?? FALSE;
+  $variables['csrf_token'] = $variables['csrf_token'] ?? '';
+  
+  // Add library to ensure JS and CSS are loaded.
+  $variables['#attached']['library'][] = 'quick_node_status_toggler/toggle';
+}

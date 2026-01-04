@@ -1,0 +1,10 @@
+toggle:
+  version: '1.1.0'
+  js:
+    js/toggle.js: {}
+  css:
+    theme:
+      css/toggle.css: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings

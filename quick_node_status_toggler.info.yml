@@ -1,0 +1,8 @@
+name: Quick Node Status Toggler
+type: module
+description: 'Adds a toggle switch in the content listing to quickly publish/unpublish nodes without opening them.'
+package: Custom
+core_version_requirement: ^9 || ^10 || ^11
+dependencies:
+  - drupal:node
+  - drupal:views

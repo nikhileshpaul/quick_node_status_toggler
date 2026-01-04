@@ -1,0 +1,8 @@
+quick_node_status_toggler.toggle:
+  path: '/admin/content/toggle-status/{node}'
+  defaults:
+    _controller: '\Drupal\quick_node_status_toggler\Controller\NodeStatusToggleController::toggle'
+  requirements:
+    _permission: 'administer nodes'
+  options:
+    _admin_route: TRUE
